@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>OrangeSMP — Redirecting</title>
+    <script>
+      (function () {
+        var l = window.location;
+        if (l.search && l.search.indexOf('?p=') === 0) return;
+        var target = l.pathname + l.search + l.hash;
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            '/?p=' +
+            encodeURIComponent(target)
+        );
+      })();
+    </script>
+  </head>
+  <body style="background:#0a0c12;color:#f6f7fb;font-family:system-ui,sans-serif;padding:32px;text-align:center;">
+    <p>Opening OrangeSMP… <a href="/" style="color:#ff8524;">Continue to Store</a></p>
+  </body>
+</html>

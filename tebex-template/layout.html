@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ store.name }} — Official Tebex Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/webp" href="/assets/img/logo.webp" />
+  {{ header }}
+</head>
+<body>
+  <header class="tbx-nav">
+    <div class="tbx-container tbx-nav-inner">
+      <div class="tbx-nav-left">
+        <a href="/" class="tbx-brand">
+          <img src="/assets/img/logo.webp" alt="OrangeSMP" class="tbx-logo" />
+          <span>ORANGE<b>SMP</b></span>
+        </a>
+        <nav class="tbx-links">
+          <a href="/" class="tbx-pill active">HOME</a>
+          {% for category in store.categories %}
+            <a href="{{ category.url }}" class="tbx-pill">{{ category.name }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+
+      <div class="tbx-nav-right">
+        <a href="/login" class="tbx-pill">
+          {% if basket.username %}
+            <img src="https://mc-heads.net/avatar/{{ basket.username }}/24" alt="" class="tbx-head" />
+            <span>{{ basket.username }}</span>
+          {% else %}
+            <span>Sign in</span>
+          {% endif %}
+        </a>
+        <a href="/checkout/basket" class="tbx-cart-btn">
+          <span>Cart</span>
+          <span class="tbx-badge">{{ basket.packages|length }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="tbx-container tbx-main">
+    <!-- Featured Christmas Sale Banner -->
+    <div class="tbx-promo-bar">
+      <div class="tbx-promo-left">
+        <div class="tbx-promo-badges">
+          <span class="tbx-promo-tag">CHRISTMAS SALE</span>
+          <span class="tbx-promo-deadline">Till 30 December</span>
+        </div>
+        <h2 class="tbx-promo-title">Christmas Sale — Up to 25% Off!</h2>
+        <p class="tbx-promo-text">
+          Holiday savings on all Ranks, Crate Keys, Tokens &amp; Bundles until December 30.
+          Use <code>XMAS25</code> (25% Off), <code>VIP15</code> (15% Off), or <code>ORANGE10</code> (10% Off).
+        </p>
+      </div>
+      <div class="tbx-promo-actions">
+        <button type="button" class="tbx-promo-chip featured" data-promo="XMAS25">XMAS25 · 25% Off</button>
+        <button type="button" class="tbx-promo-chip" data-promo="VIP15">VIP15 · 15% Off</button>
+        <button type="button" class="tbx-promo-chip" data-promo="ORANGE10">ORANGE10 · 10% Off</button>
+      </div>
+    </div>
+
+    <!-- OrangeSMP Store Banner with Live Server IP & Discord -->
+    <section class="tbx-hero-card">
+      <div class="tbx-hero-side">
+        <div>
+          <div class="tbx-hero-title">PLAY NOW</div>
+          <div class="tbx-hero-sub" id="tbx-copy-label">Copy IP</div>
+        </div>
+        <button type="button" class="tbx-hero-icon" id="tbx-copy-ip" data-ip="play.orangesmp.fun">
+          <span>IP</span>
+          <span class="tbx-pill-count" id="tbx-mc-count">1.21+</span>
+        </button>
+      </div>
+
+      <div class="tbx-hero-center">
+        <img src="/assets/img/logo.webp" alt="OrangeSMP" class="tbx-emblem" />
+        <div class="tbx-wordmark">ORANGESMP</div>
+        <div class="tbx-hero-crossplay">1.21+ Java &amp; Bedrock :19132</div>
+      </div>
+
+      <div class="tbx-hero-side right">
+        <a href="https://discord.gg/QUWdsxqKVj" target="_blank" rel="noreferrer" class="tbx-hero-icon">
+          <span>DC</span>
+          <span class="tbx-pill-count" id="tbx-dc-count">1.7k</span>
+        </a>
+        <a href="https://discord.gg/QUWdsxqKVj" target="_blank" rel="noreferrer">
+          <div class="tbx-hero-title">DISCORD</div>
+          <div class="tbx-hero-sub" id="tbx-dc-sub">Join now</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Tebex Dynamic Store Content & Modules -->
+    <section class="tbx-content">
+      {{ content }}
+    </section>
+
+    <aside class="tbx-modules">
+      {{ modules }}
+    </aside>
+
+    <!-- Compact Trust & Support Strip -->
+    <section class="tbx-trust-strip" aria-label="Store guarantees and support">
+      <div class="tbx-trust-item">
+        <strong>Automated Delivery</strong>
+        <span>Packages queue in-game within minutes; permanent ranks persist across resets.</span>
+      </div>
+      <div class="tbx-trust-item">
+        <strong>Java &amp; Bedrock :19132</strong>
+        <span>Bedrock players sign in with a dot prefix (e.g. <code>.YourGamertag</code>).</span>
+      </div>
+      <div class="tbx-trust-item">
+        <strong>FamPay UPI &amp; Tebex</strong>
+        <span>Secure checkout via FamPay UPI QR, Tebex, or Card (PayPal, Crypto &amp; Nepali unavailable).</span>
+      </div>
+      <a href="https://discord.gg/QUWdsxqKVj" target="_blank" rel="noreferrer" class="tbx-trust-item">
+        <strong>Discord Support &#8599;</strong>
+        <span>Need help? Open a ticket at discord.gg/QUWdsxqKVj.</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="tbx-footer">
+    <div class="tbx-container tbx-footer-top">
+      <div class="tbx-brand">
+        <img src="/assets/img/logo.webp" alt="OrangeSMP" class="tbx-logo" />
+        <span>ORANGE<b>SMP</b></span>
+      </div>
+      <span class="tbx-muted">Thank you for supporting the server.</span>
+      <a href="https://discord.gg/QUWdsxqKVj" target="_blank" rel="noreferrer" class="tbx-cta-btn">
+        Need a hand? Join Discord &#8599;
+      </a>
+    </div>
+    <div class="tbx-container tbx-footer-bottom">
+      <span>&copy; 2026 {{ store.name }} &middot; Built by #M4xwell0901. Not affiliated with Mojang AB.</span>
+      <span>Payments by Tebex</span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/script.js"></script>
+</body>
+</html>

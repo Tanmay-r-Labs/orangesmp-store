@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/webp" href="/images/logo.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#FF6B00" />
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var redirectPath = params.get('p');
+          if (
+            redirectPath &&
+            redirectPath.charAt(0) === '/' &&
+            redirectPath.charAt(1) !== '/'
+          ) {
+            window.history.replaceState(null, '', redirectPath);
+          }
+        } catch (_e) {
+          // ignore unsupported URLSearchParams
+        }
+      })();
+    </script>
+    <meta
+      name="description"
+      content="OrangeSMP — 1.21+ Java & Bedrock (:19132) LifeSteal SMP. Steal hearts in PvP, risk gear in our custom /upgrader mod, join weekly events & giveaways, or browse ranks & crate keys at play.orangesmp.fun."
+    />
+    <meta property="og:title" content="OrangeSMP — 1.21+ LifeSteal SMP & Official Store | play.orangesmp.fun" />
+    <meta
+      property="og:description"
+      content="Join OrangeSMP on Java 1.21+ (play.orangesmp.fun) or Bedrock (Port 19132). LifeSteal PvP, custom /upgrader mod, /ah economy, events & giveaways."
+    />
+    <meta property="og:type" content="website" />
+    <title>OrangeSMP — 1.21+ LifeSteal SMP &amp; Store | play.orangesmp.fun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body style="background-color:#0a0c12;color:#f6f7fb;margin:0;">
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:32px;text-align:center;font-family:sans-serif;color:#f6f7fb;">
+        Please enable JavaScript to open the OrangeSMP Store.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
